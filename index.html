@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linda Ohlsson</title>
+<meta name="claude:search" content="En personlig portfolio på svenska för en content manager, byggd kring lösgodis. Namnet är gjort av godisbokstäver, projekten ligger på en plocka-själv-vägg som öppnas med ett klick, och det finns ett CV, en kontaktdel och en hemlig häst i sidfoten. Pastellfärger i blått, gult, rosa och ljusgrönt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#EEF5FC;      /* Blåbärsmjölk */
+  --ink:#24306B;     /* Blåbär */
+  --lemon:#FFE07A;   /* Citron */
+  --pink:#F6B8D0;    /* Marshmallow */
+  --pear:#BEE5B0;    /* Päron */
+  --sky:#A9CFF2;     /* Himmel */
+  --paper:#FFFFFF;
+  --display:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,52px)}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2.5px solid var(--ink);
+  font:700 16px/1 var(--body);text-decoration:none;color:var(--ink);background:var(--paper);cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.main{background:var(--lemon)}
+.note{font-size:14px;opacity:.75}
+
+/* ---------- Nav ---------- */
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:20px max(5vw,16px)}
+nav .logo{font:400 26px/1 var(--display);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;padding:8px 0;display:inline-block}
+nav ul a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(16px,3vw,40px)}
+.name{font-family:var(--display);font-size:clamp(70px,13vw,176px);line-height:.92;letter-spacing:.01em;margin:0 0 28px}
+.name .row{display:block;white-space:nowrap}
+.name .l{display:inline-block;color:var(--c);-webkit-text-stroke:.035em var(--ink);paint-order:stroke fill;
+  text-shadow:.03em .05em 0 var(--ink);transform:rotate(var(--r));animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+@keyframes pop{0%{transform:scale(.2) rotate(0);opacity:0}100%{transform:scale(1) rotate(var(--r));opacity:1}}
+.intro{font-size:clamp(18px,1.6vw,21px);max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+.side{position:relative;display:grid;justify-items:center}
+.photo{width:min(100%,380px);aspect-ratio:4/5;border-radius:44% 56% 48% 52% / 40% 42% 58% 60%;overflow:hidden;
+  border:6px solid var(--paper);box-shadow:10px 12px 0 var(--pink);transform:rotate(3deg);background:var(--sky)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;font:400 clamp(64px,9vw,110px)/1 var(--display);color:var(--paper);
+  background:radial-gradient(circle at 30% 25%,#cfe5fa 0 20%,transparent 21%),var(--sky)}
+.photo .ph small{display:block;font:500 15px/1.3 var(--body);color:var(--ink);margin-top:10px}
+/* the bin label */
+.label{position:relative;margin-top:-56px;margin-left:-40%;width:min(300px,92%);background:var(--paper);border:2.5px solid var(--ink);
+  border-radius:6px;padding:16px 18px 14px;font-size:14.5px;line-height:1.45;transform:rotate(-4deg);box-shadow:5px 6px 0 var(--ink)}
+.label::before{content:"";position:absolute;top:-11px;left:50%;width:58px;height:20px;margin-left:-29px;background:rgba(255,224,122,.85);transform:rotate(3deg)}
+.label b{display:block;font:400 22px/1.1 var(--display);margin-bottom:6px}
+.label p{margin:0 0 8px}
+.label .warn{border-top:2px dashed var(--ink);padding-top:8px;margin:0;font-weight:700}
+
+/* ---------- Candy wall ---------- */
+.wall{background:var(--sky)}
+.wall-head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:40px}
+.wall-head p{margin:10px 0 0;max-width:46ch}
+.price{background:var(--paper);border:2.5px solid var(--ink);border-radius:6px;padding:10px 16px;transform:rotate(2deg);box-shadow:4px 5px 0 var(--ink);font-size:15px;line-height:1.3}
+.price strong{font:400 30px/1 var(--display);display:block}
+.bin{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(20px,3vw,40px) clamp(16px,2.5vw,32px);
+  padding:clamp(24px,3vw,44px);background:rgba(255,255,255,.4);border:3px solid var(--ink);border-radius:28px 28px 36px 36px;align-items:center;justify-items:center}
+.candy{position:relative;border:3px solid var(--ink);cursor:pointer;color:var(--ink);font:inherit;text-align:center;
+  display:grid;place-content:center;gap:4px;padding:18px 22px;background-color:var(--c);transform:rotate(var(--r));
+  box-shadow:6px 7px 0 var(--ink);transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s}
+.candy:hover,.candy:focus-visible{transform:rotate(0) translateY(-6px) scale(1.04);box-shadow:8px 12px 0 var(--ink)}
+.candy::after{content:"";position:absolute;top:12%;left:16%;width:26%;height:14%;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-20deg);pointer-events:none}
+.candy b{font:400 clamp(19px,1.8vw,23px)/1.05 var(--display);hyphens:auto}
+.candy span{font-size:14px;font-weight:500}
+.candy.sugar{background-image:radial-gradient(rgba(255,255,255,.9) 1.4px,transparent 1.8px),radial-gradient(rgba(255,255,255,.7) 1.2px,transparent 1.6px);
+  background-size:13px 13px,17px 17px;background-position:0 0,6px 8px}
+.pill{width:100%;max-width:290px;min-height:120px;border-radius:999px}
+.round{width:min(100%,200px);aspect-ratio:1;border-radius:50%}
+.blob{width:min(100%,230px);aspect-ratio:1.05;border-radius:62% 38% 55% 45% / 48% 60% 40% 52%}
+.cube{width:min(100%,190px);aspect-ratio:1;border-radius:30px}
+.ring{width:min(100%,210px);aspect-ratio:1;border-radius:50%;background-image:radial-gradient(circle,var(--bg) 0 18%,var(--ink) 18.5% 20.5%,transparent 21%) !important;padding-top:70px}
+.ring b{font-size:19px}
+
+dialog{border:3px solid var(--ink);border-radius:24px;padding:0;max-width:min(560px,calc(100vw - 32px));color:var(--ink);background:var(--paper);box-shadow:8px 10px 0 var(--ink)}
+dialog::backdrop{background:rgba(36,48,107,.45)}
+.dlg-top{background:var(--c,var(--pink));padding:28px 28px 22px;border-bottom:3px solid var(--ink)}
+.dlg-top span{font-weight:700;font-size:14px}
+.dlg-top h3{font-size:clamp(30px,5vw,40px);margin-top:6px}
+.dlg-body{padding:24px 28px 28px}
+.dlg-body ul{padding-left:1.2em;margin:0 0 20px}
+.dlg-body li{margin-bottom:4px}
+.close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper);font:700 22px/1 var(--body);color:var(--ink);cursor:pointer}
+
+/* ---------- About + likes ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.about h2{margin-bottom:24px}
+.about .text{font-size:18px}
+.likes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+.likes li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.likes .ic{width:64px;height:64px;border-radius:50% 46% 52% 48%;background:var(--c);border:2.5px solid var(--ink);display:grid;place-items:center}
+.likes svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.likes b{display:block;font-size:17px}
+.likes span{font-size:15px;line-height:1.4;display:block}
+
+/* ---------- CV ---------- */
+.cv{background:var(--pear)}
+.cv-head{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-bottom:36px}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink);margin-left:10px}
+.timeline li{position:relative;padding:0 0 30px 34px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px}
+.timeline li::before{content:"";position:absolute;left:-12.5px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--c);border:3px solid var(--ink)}
+.timeline .yr{font:400 22px/1.2 var(--display)}
+.timeline h3{font:700 19px/1.3 var(--body)}
+.timeline p{margin:4px 0 0;font-size:16px}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--lemon)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.contact h2{font-size:clamp(48px,9vw,112px)}
+.contact p{font-size:19px;margin-top:16px}
+.mail{font:700 clamp(19px,2.4vw,26px)/1.3 var(--body);word-break:break-word}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+
+/* ---------- Footer + horse ---------- */
+footer{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font-size:15px}
+.horse{background:none;border:0;padding:6px;cursor:pointer;width:56px;height:56px;border-radius:12px}
+.horse svg{width:44px;height:44px;display:block}
+.horse.hop svg{animation:hop .35s ease}
+@keyframes hop{50%{transform:translateY(-10px) rotate(-8deg)}}
+#gallop{position:fixed;left:0;bottom:12vh;width:140px;z-index:50;pointer-events:none;display:none}
+#gallop.go{display:block;animation:run 2.2s linear forwards}
+#gallop svg{width:100%;animation:bounce .28s ease-in-out infinite alternate}
+@keyframes run{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes bounce{from{transform:translateY(0) rotate(4deg)}to{transform:translateY(-26px) rotate(-6deg)}}
+.secret .dlg-top{--c:var(--pink)}
+.secret .dlg-body p{font-size:18px;white-space:pre-line}
+
+@media(max-width:860px){
+  .hero,.about{grid-template-columns:minmax(0,1fr)}
+  .label{margin-left:0;margin-top:-40px}
+  .contact .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .likes{grid-template-columns:minmax(0,1fr)}
+  .photo{width:min(100%,290px)}
+  .bin{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px;gap:22px 12px}
+  .candy{padding:12px;box-shadow:4px 5px 0 var(--ink);border-width:2.5px}
+  .candy b{font-size:16px}.candy span{font-size:13px}
+  .pill{min-height:96px}.ring{padding-top:46px}.ring b{font-size:15px}
+  .timeline li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<script>
+/* =====================================================================
+   ALLT INNEHÅLL BOR HÄR. Ändra texten mellan citattecknen och spara.
+   - Bilder: lägg filen i mappen images/ och skriv t.ex. "images/linda.jpg"
+   - Lämna "" (tomt) för att dölja något, t.ex. cv eller photo
+   ===================================================================== */
+const CONTENT = {
+  name: ["Linda", "Ohlsson"],
+  intro: "Jag är content manager på ICA Sverige. Jag skriver, planerar och plockar ihop innehåll som folk faktiskt vill läsa, titta på och spara.",
+  photo: "images/linda.jpg",
+  cv: "",                        // t.ex. "images/linda-ohlsson-cv.pdf"
+  email: "liindaohlsson@gmail.com",
+  linkedin: "https://www.linkedin.com/in/linda-ohlsson-3462231a3/",
+
+  label: {
+    role: "Content manager, ICA Sverige, sedan 2024",
+    contents: "Ord, bild, film, planering, nyfikenhet och en stor nypa omtanke.",
+    warning: "Kan innehålla spår av godis."
+  },
+
+  about: [
+    "Jag tycker om när saker känns genomtänkta och ändå lättsamma. På jobbet betyder det ordning i planeringen och lekfullhet i det vi publicerar.",
+    "Jag gillar att ta reda på vad folk faktiskt letar efter, och sedan göra något som är lite roligare än de väntade sig.",
+    "Innan jag började med innehåll stod jag i delidisken i en ICA-butik, så jag vet hur det ser ut på andra sidan disken också.",
+    "Utanför jobbet hittar du mig på gymmet, i soffan med en hund (helst en golden) eller framför godishyllan."
+  ],
+
+  likes: [
+    { icon: "paw",    title: "Golden retrievers", text: "Alla. Alltid. Jag hälsar på varenda en." },
+    { icon: "house",  title: "The Holiday",       text: "Varje december, utan undantag." },
+    { icon: "car",    title: "Cars",              text: "Fråga inte om du inte har tid." },
+    { icon: "weight", title: "Träning",           text: "Det bästa sättet att rensa huvudet." },
+    { icon: "apple",  title: "Apple-prylar",      text: "Allt ska helst prata med allt." },
+    { icon: "candy",  title: "Godis och snacks",  text: "Lördag eller inte, det spelar mindre roll." }
+  ],
+
+  /* Projekten på godisväggen. shape: pill, round, blob, cube eller ring.
+     color: sky, pink, lemon, pear. sugar: true ger sockerströssel. */
+  projects: [
+    { shape:"pill",  color:"pink",  sugar:true,  title:"Recept", type:"Receptinnehåll", year:"Sedan 2024",
+      text:"Jag tar fram recept och skriver dem så att de känns lätta att följa, oavsett om man lagar mat varje dag eller nästan aldrig.",
+      did:["Tog fram recept","Skrev recepttexter och rubriker"] },
+    { shape:"round", color:"lemon", sugar:false, title:"Filmat innehåll", type:"Sociala medier", year:"Sedan 2024",
+      text:"Korta filmer där maten och människorna får synas. Jag planerar och filmar innehåll till sociala medier.",
+      did:["Planerade inspelningarna","Filmade innehållet"] },
+    { shape:"blob",  color:"pear",  sugar:true,  title:"Mecenat-turnén", type:"Event och planering", year:"",
+      text:"En turné tillsammans med Mecenat som gick till flera olika städer. Jag planerade den från start till mål.",
+      did:["Planerade turnén och stoppen i de olika städerna","Höll ihop det praktiska kring varje stopp"] }
+  ],
+
+  /* CV-tidslinjen, nyast först */
+  cvItems: [
+    { years:"2024 – nu", title:"Content manager, ICA Sverige", text:"Planerar och skapar innehåll, från recept och film till event." },
+    { years:"2022 – 2025", title:"Delidisken, ICA-butik", text:"Mötte kunderna varje dag och lärde mig massor om vad folk faktiskt vill äta." },
+    { years:"2022 – 2023", title:"Marknadskoordinator, Medieinstitutet", text:"Utbildning i marknadsföring, kommunikation och planering." }
+  ],
+
+  /* HEMLIGT: visas när man klickar tre gånger på hästen i sidfoten */
+  secret: {
+    title: "Hittade du hit?",
+    text: "God jul, älskling!\n\nDet här är din alldeles egna plats på internet. Vi fyller den med allt du har gjort, tillsammans.\n\nPuss, din sambo"
+  }
+};
+</script>
+
+<a class="btn" href="#arbete" style="position:absolute;left:-9999px" onfocus="this.style.left='16px';this.style.top='16px'" onblur="this.style.left='-9999px'">Hoppa till innehållet</a>
+
+<nav aria-label="Huvudmeny">
+  <a class="logo" href="#">Linda</a>
+  <ul>
+    <li><a href="#arbete">Arbete</a></li>
+    <li><a href="#om">Om mig</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<header class="band" style="padding-top:0">
+  <div class="wrap hero">
+    <div>
+      <h1 class="name" id="name" aria-label="Linda Ohlsson"></h1>
+      <p class="intro" id="intro"></p>
+      <div class="cta" id="cta"></div>
+    </div>
+    <div class="side">
+      <div class="photo" id="photo"></div>
+      <div class="label" id="label"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band wall" id="arbete" aria-labelledby="arbete-h">
+    <div class="wrap">
+      <div class="wall-head">
+        <div>
+          <h2 id="arbete-h">Plocka själv</h2>
+          <p>Ett urval av sånt jag har gjort. Klicka på en bit för att läsa mer.</p>
+        </div>
+        <div class="price"><strong>0 kr/hg</strong>Ta så många du vill</div>
+      </div>
+      <div class="bin" id="bin"></div>
+      <p class="note" style="margin-top:16px">Fler bitar fylls på snart.</p>
+    </div>
+  </section>
+
+  <section class="band" id="om" aria-labelledby="om-h">
+    <div class="wrap about">
+      <div>
+        <h2 id="om-h">Om mig</h2>
+        <div class="text" id="about"></div>
+      </div>
+      <div>
+        <h2 style="margin-bottom:28px">Sånt jag gillar</h2>
+        <ul class="likes" id="likes"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cv" id="cv" aria-labelledby="cv-h">
+    <div class="wrap">
+      <div class="cv-head">
+        <h2 id="cv-h">Var jag har varit</h2>
+        <div id="cvbtn"></div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <section class="band contact" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="wrap">
+      <div>
+        <h2 id="kontakt-h">Säg hej!</h2>
+        <p>Har du en idé, en fråga eller en hundbild? Skicka ett mejl.</p>
+      </div>
+      <div>
+        <a class="mail" id="mail"></a>
+        <div class="links" id="links"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Linda Ohlsson</span>
+    <button class="horse" id="horse" type="button" aria-label="En liten häst"></button>
+  </div>
+</footer>
+
+<div id="gallop" aria-hidden="true"></div>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <button class="close" type="button" aria-label="Stäng">×</button>
+  <div class="dlg-top"><span id="dlg-type"></span><h3 id="dlg-h"></h3></div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<dialog id="secret" class="secret" aria-labelledby="secret-h">
+  <button class="close" type="button" aria-label="Stäng">×</button>
+  <div class="dlg-top"><span>Psst</span><h3 id="secret-h"></h3></div>
+  <div class="dlg-body"><p id="secret-text"></p></div>
+</dialog>
+
+<script>
+{
+  const C = CONTENT, $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const col = {sky:"var(--sky)", pink:"var(--pink)", lemon:"var(--lemon)", pear:"var(--pear)"};
+  const pal = ["var(--pink)","var(--lemon)","var(--pear)","var(--paper)","var(--sky)"];
+
+  // Hjältenamnet: varje bokstav är en godisbit
+  let i = 0;
+  $("name").innerHTML = C.name.map(w => '<span class="row" aria-hidden="true">' +
+    [...w].map(ch => { const n = i++;
+      return `<span class="l" style="--c:${pal[n % pal.length]};--r:${[-6,4,-3,7,-5,3,-7,5][n % 8]}deg;--d:${n * 55}ms">${esc(ch)}</span>`;
+    }).join('') + '</span>').join('');
+
+  $("intro").textContent = C.intro;
+  $("cta").innerHTML = '<a class="btn main" href="#arbete">Se mitt arbete</a>' +
+    (C.cv ? `<a class="btn" href="${esc(C.cv)}" download>Ladda ner CV</a>` : '<a class="btn" href="#kontakt">Kontakta mig</a>');
+
+  $("photo").innerHTML = C.photo
+    ? `<img src="${esc(C.photo)}" alt="Linda Ohlsson">`
+    : '<div class="ph"><div>LO<small>Här kommer en bild</small></div></div>';
+
+  $("label").innerHTML = `<b>Linda Ohlsson</b><p>${esc(C.label.role)}</p><p><strong>Innehåll:</strong> ${esc(C.label.contents)}</p><p class="warn">${esc(C.label.warning)}</p>`;
+
+  // Godisväggen
+  const tilt = [-5, 4, -2, 6, -4, 3, -6, 2];
+  $("bin").innerHTML = C.projects.map((p, n) =>
+    `<button type="button" class="candy ${esc(p.shape)}${p.sugar ? ' sugar' : ''}" data-i="${n}" style="--c:${col[p.color] || col.pink};--r:${tilt[n % tilt.length]}deg">
+       <b>${esc(p.title)}</b><span>${esc(p.type)}</span></button>`).join('');
+
+  const dlg = $("dlg");
+  $("bin").addEventListener("click", e => {
+    const b = e.target.closest(".candy"); if (!b) return;
+    const p = C.projects[b.dataset.i];
+    dlg.style.setProperty("--c", col[p.color] || col.pink);
+    $("dlg-type").textContent = p.year ? `${p.type}, ${p.year}` : p.type;
+    $("dlg-h").textContent = p.title;
+    $("dlg-body").innerHTML = `<p>${esc(p.text)}</p>` +
+      (p.did?.length ? `<p><strong>Det här gjorde jag</strong></p><ul>${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '');
+    dlg.showModal();
+  });
+  document.querySelectorAll("dialog").forEach(d => {
+    d.querySelector(".close").addEventListener("click", () => d.close());
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  });
+
+  $("about").innerHTML = C.about.map(t => `<p>${esc(t)}</p>`).join('');
+
+  const icons = {
+    paw: '<circle cx="12" cy="16" r="4.5"/><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/>',
+    house: '<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/><path d="M7 3v3"/><circle cx="17" cy="15" r=".6"/>',
+    car: '<path d="M3 15v-3l2.5-4.5h9L18 12h2.5a1 1 0 0 1 1 1v2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 16h6M3 15h2M6 12h12"/>',
+    weight: '<path d="M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12"/>',
+    apple: '<path d="M12 7c-2-1.5-6-1-6 4 0 4 3 8 4.5 8 1 0 1-.6 1.5-.6s.5.6 1.5.6C15 19 18 15 18 11c0-5-4-5.5-6-4z"/><path d="M12 7c0-2 1-3.5 3-4"/>',
+    candy: '<rect x="7" y="8" width="10" height="8" rx="4"/><path d="M7 12 3 9v6zM17 12l4-3v6z"/>'
+  };
+  const likeCol = ["var(--lemon)","var(--pink)","var(--sky)","var(--pear)","var(--paper)","var(--pink)"];
+  $("likes").innerHTML = C.likes.map((l, n) =>
+    `<li><span class="ic" style="--c:${likeCol[n % likeCol.length]}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[l.icon] || icons.candy}</svg></span>
+     <div><b>${esc(l.title)}</b><span>${esc(l.text)}</span></div></li>`).join('');
+
+  $("timeline").innerHTML = C.cvItems.map((c, n) =>
+    `<li style="--c:${[ "var(--lemon)","var(--pink)","var(--sky)" ][n % 3]}"><div class="yr">${esc(c.years)}</div>
+     <div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></li>`).join('');
+  $("cvbtn").innerHTML = C.cv ? `<a class="btn main" href="${esc(C.cv)}" download>Ladda ner CV (PDF)</a>` : '';
+
+  $("mail").textContent = C.email;
+  $("mail").href = "mailto:" + C.email;
+  $("links").innerHTML = `<a class="btn main" href="mailto:${esc(C.email)}">Skicka ett mejl</a>` +
+    (C.linkedin ? `<a class="btn" href="${esc(C.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : '');
+
+  $("yr").textContent = new Date().getFullYear();
+
+  // Hästen: klicka tre gånger
+  const horseSVG = `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M14 30c0-5 4-8 10-8h14l4-10c1-3 4-4 6-3l6 3c2 1 2 3 1 5l-2 3c-1 2-3 2-5 2l-2 6v4c0 3-1 5-3 6l1 13h-5l-1-11h-12l-1 11h-5l-1-12c-3-1-5-4-5-7l-4 2c-2 1-3-1-2-2z"
+      fill="#F6B8D0" stroke="#24306B" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M42 12c2-3 5-4 8-3" fill="none" stroke="#24306B" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="14" r="1.6" fill="#24306B"/>
+    <path d="M24 30c4 4 10 4 14 0" fill="none" stroke="#FFE07A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M26 33.5h2M31 34.5h2M36 33.5h2" stroke="#A9CFF2" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+  const horse = $("horse"), gallop = $("gallop"), secret = $("secret");
+  horse.innerHTML = horseSVG; gallop.innerHTML = horseSVG;
+  $("secret-h").textContent = C.secret.title;
+  $("secret-text").textContent = C.secret.text;
+  let clicks = 0, timer;
+  const reveal = () => secret.showModal();
+  horse.addEventListener("click", () => {
+    clicks++; clearTimeout(timer); timer = setTimeout(() => clicks = 0, 1500);
+    horse.classList.remove("hop"); void horse.offsetWidth; horse.classList.add("hop");
+    if (clicks < 3) return;
+    clicks = 0;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return reveal();
+    gallop.classList.remove("go"); void gallop.offsetWidth; gallop.classList.add("go");
+    setTimeout(() => { gallop.classList.remove("go"); reveal(); }, 2100);
+  });
+}
+</script>
+</body>
+</html>
